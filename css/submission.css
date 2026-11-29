@@ -1,13 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>RentRide | Booking Submitted</title>
-
-    <style>
         body {
             background: #121212;
             color: white;
@@ -50,26 +41,3 @@
         a:hover {
             background: #0077cc;
         }
-    </style>
-
-</head>
-
-<body>
-
-    <div class="message">
-
-        <h1>✓ Booking Submitted</h1>
-
-        <p>
-            Your booking request has been submitted successfully.
-        </p>
-
-
-        <a href="vehicles.html">
-            Back to Available Vehicles
-        </a>
-
-    </div>
-
-</body>
-</html>

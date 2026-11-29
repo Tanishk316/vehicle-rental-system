@@ -1,11 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RentRide | Book Vehicle</title>
 
-    <style>
         * {
             margin: 0;
             padding: 0;
@@ -182,74 +175,3 @@
                 font-size: 28px;
             }
         }
-    </style>
-</head>
-
-<body>
-
-    <!-- Navbar -->
-
-    <header>
-
-        <div class="logo">🚗 RentRide</div>
-
-        <nav>
-            <a href="vehicles.html">Home</a>
-            <a href="index.html">Login</a>
-        </nav>
-
-    </header>
-
-    <!-- Main Content -->
-
-    <main class="container">
-
-        <div class="heading">
-
-            <h1>
-                Book Your <span>Vehicle</span>
-
-            </h1>
-
-        </div>
-
-        <div class="form-box">
-            <form action="submission.html" method="get">
-
-                <label for="customer">Customer Name</label>
-                <input type="text" id="customer" name="customer" required>
-
-                <label for="phone">Contact Number</label>
-                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
-
-                <label for="location">Pickup Location</label>
-                <input type="text" id="location" name="location" required>
-
-                <label for="startDate">Available From</label>
-                <input type="date" id="startDate" name="startDate" required>
-
-                <label for="endDate">Available Until</label>
-                <input type="date" id="endDate" name="endDate" required>
-
-                <button type="submit" class="submit-btn">
-                    Confirm Booking
-                </button>
-
-            </form>
-        </div>
-    </main>
-
-    <!-- Footer -->
-
-    <footer>
-
-        <p>
-            © 2026 RentRide Vehicle Rental Platform.
-            All Rights Reserved.
-        </p>
-
-    </footer>
-
-    
-</body>
-</html>
