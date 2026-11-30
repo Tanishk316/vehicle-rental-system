@@ -186,3 +186,10 @@
 .total-row { border-bottom: none; font-size: 18px; font-weight: bold; color: #fff; padding-top: 16px; }
 .total-row strong { color: #00c878; }
 .cost-note { color: #aaa; font-size: 12px; line-height: 1.5; margin-top: 12px; }
+
+/* Two-column booking page: form on left, cost summary on right */
+.booking-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.8fr); align-items: start; gap: 28px; }
+.booking-form { min-width: 0; }
+.cost-box { margin-top: 0; position: sticky; top: 24px; }
+.cost-row strong { text-align: right; }
+@media (max-width: 800px) { .booking-layout { grid-template-columns: 1fr; } .cost-box { position: static; } }
