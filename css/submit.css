@@ -175,3 +175,14 @@
                 font-size: 28px;
             }
         }
+
+
+/* Selected vehicle and rental cost summary */
+.selected-vehicle { margin-bottom: 22px; color: #ddd; font-size: 16px; }
+.selected-vehicle strong { color: #0095f6; }
+.cost-box { background: #292929; border: 1px solid #444; border-radius: 10px; padding: 20px; margin-top: 25px; }
+.cost-box h2 { font-size: 20px; margin-bottom: 15px; color: #0095f6; }
+.cost-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid #3b3b3b; }
+.total-row { border-bottom: none; font-size: 18px; font-weight: bold; color: #fff; padding-top: 16px; }
+.total-row strong { color: #00c878; }
+.cost-note { color: #aaa; font-size: 12px; line-height: 1.5; margin-top: 12px; }
