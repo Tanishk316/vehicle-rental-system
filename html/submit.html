@@ -20,44 +20,36 @@
             <h1>Book Your <span>Vehicle</span></h1>
         </div>
 
-        <div class="form-box">
-            <form action="submission.html" method="get" id="bookingForm">
+        <div class="form-box booking-layout">
+            <form action="submission.html" method="get" id="bookingForm" class="booking-form">
                 <p class="selected-vehicle">Selected Vehicle: <strong id="vehicleName">Not selected</strong></p>
                 <input type="hidden" name="vehicle" id="vehicleInput">
-
                 <label for="customer">Customer Name</label>
                 <input type="text" id="customer" name="customer" required>
-
                 <label for="phone">Contact Number</label>
                 <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
-
                 <label for="location">Pickup Location</label>
                 <input type="text" id="location" name="location" required>
-
                 <label for="startDate">Available From</label>
                 <input type="date" id="startDate" name="startDate" required>
-
                 <label for="endDate">Available Until</label>
                 <input type="date" id="endDate" name="endDate" required>
-
-                <div class="cost-box">
-                    <h2>Cost Summary</h2>
-                    <div class="cost-row"><span>Price per day</span><strong id="dailyPrice">₹0</strong></div>
-                    <div class="cost-row"><span>Rental days</span><strong id="rentalDays">0</strong></div>
-                    <div class="cost-row"><span>Base rental cost</span><strong id="baseCost">₹0.00</strong></div>
-                    <div class="cost-row"><span>GST (18%)</span><strong id="gstCost">₹0.00</strong></div>
-                    <div class="cost-row total-row"><span>Final cost (incl. GST)</span><strong id="finalCost">₹0.00</strong></div>
-                    <p class="cost-note">Estimated total. GST is calculated at 18% for this project demonstration.</p>
-                </div>
-
                 <input type="hidden" name="dailyPrice" id="dailyPriceInput">
                 <input type="hidden" name="days" id="daysInput">
                 <input type="hidden" name="baseCost" id="baseCostInput">
                 <input type="hidden" name="gst" id="gstInput">
                 <input type="hidden" name="total" id="totalInput">
-
                 <button type="submit" class="submit-btn">Confirm Booking</button>
             </form>
+            <aside class="cost-box">
+                <h2>Cost Summary</h2>
+                <div class="cost-row"><span>Price per day</span><strong id="dailyPrice">₹0</strong></div>
+                <div class="cost-row"><span>Rental days</span><strong id="rentalDays">0</strong></div>
+                <div class="cost-row"><span>Base rental cost</span><strong id="baseCost">₹0.00</strong></div>
+                <div class="cost-row"><span>GST (18%)</span><strong id="gstCost">₹0.00</strong></div>
+                <div class="cost-row total-row"><span>Final cost (incl. GST)</span><strong id="finalCost">₹0.00</strong></div>
+                <p class="cost-note">Estimated total. GST is calculated at 18% for this project demonstration.</p>
+            </aside>
         </div>
     </main>
 
@@ -65,88 +57,6 @@
         <p>© 2026 RentRide Vehicle Rental Platform. All Rights Reserved.</p>
     </footer>
 
-    <script>
-        // Daily rental prices taken from the vehicle listing cards.
-        const vehiclePrices = {
-            "Maruti Suzuki Swift": 1399, "Hyundai i20": 1599, "Tata Altroz": 1499,
-            "Maruti Suzuki Baleno": 1599, "Honda Amaze": 1799, "Hyundai Aura": 1499,
-            "Maruti Suzuki Dzire": 1699, "Honda City": 2299, "Hyundai Verna": 2399,
-            "Volkswagen Virtus": 2499, "Tata Punch": 1799, "Hyundai Exter": 1799,
-            "Maruti Suzuki Brezza": 2199, "Tata Nexon": 2399, "Hyundai Venue": 2399,
-            "Kia Sonet": 2499, "Hyundai Creta": 2999, "Kia Seltos": 3099,
-            "Mahindra Scorpio N": 3999, "Toyota Innova Hycross": 4499,
-            "Hero Splendor Plus": 399, "Honda Shine": 449, "Bajaj Pulsar 125": 499,
-            "TVS Raider 125": 499, "Yamaha FZ-S": 599, "Bajaj Pulsar NS200": 699,
-            "TVS Apache RTR 160": 599, "Royal Enfield Hunter 350": 899,
-            "Royal Enfield Classic 350": 1099, "KTM Duke 200": 1199,
-            "Honda Activa 6G": 399, "TVS Jupiter": 399, "Suzuki Access 125": 449,
-            "Honda Dio": 399, "Yamaha RayZR 125": 499, "TVS Ntorq 125": 499,
-            "Hero Destini 125": 449, "Suzuki Burgman Street": 549,
-            "Yamaha Fascino 125": 499, "Hero Xoom 110": 449,
-            "Tata Tiago EV": 2399, "MG Comet EV": 1999, "Tata Punch EV": 2999,
-            "Tata Nexon EV": 3599, "Mahindra XUV400 EV": 3499,
-            "Ather 450X": 699, "Ola S1 Pro": 649, "TVS iQube": 599,
-            "Bajaj Chetak": 599, "Vida V2": 549
-        };
-
-        const params = new URLSearchParams(window.location.search);
-        const vehicle = params.get("vehicle") || "";
-        const price = vehiclePrices[vehicle] || 0;
-        const vehicleName = document.getElementById("vehicleName");
-        const vehicleInput = document.getElementById("vehicleInput");
-        const startDate = document.getElementById("startDate");
-        const endDate = document.getElementById("endDate");
-        const form = document.getElementById("bookingForm");
-
-        vehicleName.textContent = vehicle || "Not selected";
-        vehicleInput.value = vehicle;
-        document.getElementById("dailyPrice").textContent = "₹" + price.toLocaleString("en-IN");
-        document.getElementById("dailyPriceInput").value = price;
-
-        // Prevent selecting dates before today.
-        const today = new Date();
-        const todayString = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-        startDate.min = todayString;
-        endDate.min = todayString;
-
-        function updateCost() {
-            const start = startDate.value ? new Date(startDate.value + "T00:00:00") : null;
-            const end = endDate.value ? new Date(endDate.value + "T00:00:00") : null;
-            let days = 0;
-
-            if (start && end && end > start) {
-                days = Math.round((end - start) / (1000 * 60 * 60 * 24));
-            }
-
-            const base = price * days;
-            const gst = base * 0.18;
-            const total = base + gst;
-
-            document.getElementById("rentalDays").textContent = days;
-            document.getElementById("baseCost").textContent = "₹" + base.toLocaleString("en-IN", {minimumFractionDigits: 2, maximumFractionDigits: 2});
-            document.getElementById("gstCost").textContent = "₹" + gst.toLocaleString("en-IN", {minimumFractionDigits: 2, maximumFractionDigits: 2});
-            document.getElementById("finalCost").textContent = "₹" + total.toLocaleString("en-IN", {minimumFractionDigits: 2, maximumFractionDigits: 2});
-
-            document.getElementById("daysInput").value = days;
-            document.getElementById("baseCostInput").value = base.toFixed(2);
-            document.getElementById("gstInput").value = gst.toFixed(2);
-            document.getElementById("totalInput").value = total.toFixed(2);
-
-            endDate.min = startDate.value || todayString;
-        }
-
-        startDate.addEventListener("change", updateCost);
-        endDate.addEventListener("change", updateCost);
-
-        form.addEventListener("submit", function(event) {
-            if (!vehicle || price === 0) {
-                event.preventDefault();
-                alert("Please select a vehicle from the Available Vehicles page first.");
-            } else if (!startDate.value || !endDate.value || endDate.value <= startDate.value) {
-                event.preventDefault();
-                alert("Please select a valid return date after the pickup date.");
-            }
-        });
-    </script>
+        <script src="../js/booking.js"></script>
 </body>
 </html>
